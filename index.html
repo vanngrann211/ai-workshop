@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshop - Day 1: What is AI?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a0f; --surface:#111118; --surface2:#16161f;
+  --border:#1e1e2e; --accent:#00e5ff; --accent2:#ff6b35;
+  --accent3:#a855f7; --accent4:#22c55e;
+  --text:#e2e8f0; --muted:#64748b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);
+  display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:1.5rem 1rem 3rem;}
+
+.topbar{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.brand{font-family:'Poppins',sans-serif;font-size:.68rem;color:var(--accent);letter-spacing:.2em;}
+.brand small{display:block;color:var(--muted);font-size:.62rem;margin-top:.2rem;letter-spacing:.05em;}
+
+.stage{width:100%;max-width:960px;position:relative;}
+
+.slide{display:none;background:var(--surface);border:1px solid var(--border);
+  min-height:520px;padding:2.8rem 3.2rem;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;animation:sIn .3s ease forwards;}
+.slide.active{display:flex;}
+@keyframes sIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.slide::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:linear-gradient(180deg,var(--accent),transparent 80%);}
+.slide::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,229,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.018) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;}
+.snum{position:absolute;top:1.4rem;right:1.8rem;
+  font-family:'Inter',sans-serif;font-size:.62rem;color:var(--muted);}
+.stag{font-family:'Inter',sans-serif;font-size:.65rem;color:var(--accent);
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:.9rem;}
+.sh1{font-size:2.8rem;font-weight:800;line-height:1.05;color:#fff;margin-bottom:.9rem;font-family:'Poppins',sans-serif;}
+.sh1 .hl{color:var(--accent);}
+.sh2{font-size:1.85rem;font-weight:800;color:#fff;margin-bottom:1.2rem;font-family:'Poppins',sans-serif;}
+.sub{font-size:.95rem;color:var(--muted);line-height:1.7;max-width:520px;}
+.meta{display:flex;gap:1.2rem;margin-top:1.8rem;flex-wrap:wrap;}
+.mpill{font-family:'Inter',sans-serif;font-size:.65rem;color:#000;
+  background:var(--accent);padding:.28rem .75rem;}
+
+.blist{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.blist li{display:flex;gap:.8rem;font-size:.92rem;line-height:1.55;color:#cbd5e1;align-items:flex-start;}
+.blist li::before{content:'▸';color:var(--accent);font-size:.75rem;margin-top:.18rem;flex-shrink:0;}
+
+.cgrid{display:grid;gap:.9rem;}
+.cgrid-2{grid-template-columns:1fr 1fr;}
+.cgrid-3{grid-template-columns:1fr 1fr 1fr;}
+.card{background:var(--surface2);border:1px solid var(--border);padding:1.1rem 1.3rem;}
+.ctag{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent);
+  letter-spacing:.1em;margin-bottom:.4rem;}
+.card p{font-size:.84rem;color:#94a3b8;line-height:1.55;}
+.card.green{background:rgba(34,197,94,.05);border-color:rgba(34,197,94,.18);}
+.card.green .ctag{color:var(--accent4);}
+.card.orange{background:rgba(255,107,53,.06);border-color:rgba(255,107,53,.18);}
+.card.orange .ctag{color:var(--accent2);}
+.card.purple{background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.18);}
+.card.purple .ctag{color:var(--accent3);}
+
+.abox{background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.22);
+  border-left:3px solid var(--accent2);padding:1.2rem 1.4rem;margin-top:.8rem;}
+.abox .alabel{font-family:'Inter',sans-serif;font-size:.62rem;
+  color:var(--accent2);letter-spacing:.15em;margin-bottom:.5rem;}
+.abox p,.abox ul{font-size:.88rem;color:#e2e8f0;line-height:1.6;}
+.asbox{background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.2);
+  border-left:3px solid var(--accent3);padding:1.2rem 1.4rem;}
+.asbox .aslabel{font-family:'Inter',sans-serif;font-size:.62rem;
+  color:var(--accent3);letter-spacing:.15em;margin-bottom:.7rem;}
+.infobox{background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);
+  padding:1rem 1.2rem;}
+.infobox .ilabel{font-family:'Inter',sans-serif;font-size:.62rem;
+  color:var(--accent);letter-spacing:.1em;margin-bottom:.4rem;}
+.infobox p{font-size:.85rem;color:#cbd5e1;line-height:1.6;}
+
+.code{background:#07070d;border:1px solid var(--border);border-left:3px solid var(--accent4);
+  padding:1.1rem 1.3rem;font-family:'Inter',sans-serif;font-size:.73rem;
+  color:#a8c8e0;line-height:1.9;overflow-x:auto;white-space:pre;}
+.kw{color:var(--accent2);} .fn{color:#60a5fa;} .str{color:var(--accent4);}
+.cm{color:var(--muted);font-style:italic;} .num{color:#f472b6;}
+
+.steps{display:flex;flex-direction:column;gap:.55rem;}
+.step{display:flex;gap:.9rem;font-size:.9rem;color:#cbd5e1;line-height:1.5;align-items:flex-start;}
+.sn{background:var(--accent);color:#000;font-family:'Inter',sans-serif;
+  font-size:.62rem;font-weight:700;width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;}
+
+.agenda{display:flex;flex-direction:column;gap:.1rem;}
+.arow{display:flex;gap:1rem;align-items:stretch;}
+.atime{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--accent);
+  width:52px;flex-shrink:0;padding-top:.18rem;}
+.aline{width:1px;background:var(--border);flex-shrink:0;position:relative;}
+.aline::before{content:'';position:absolute;top:6px;left:-3px;
+  width:7px;height:7px;background:var(--accent);}
+.acnt{padding-bottom:.85rem;flex:1;}
+.acnt strong{font-size:.88rem;color:#e2e8f0;display:block;margin-bottom:.15rem;}
+.acnt span{font-size:.78rem;color:var(--muted);}
+
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:start;}
+
+.quiz-wrap{margin-top:.5rem;}
+.quiz-q{font-size:1rem;color:#e2e8f0;margin-bottom:1rem;font-weight:600;}
+.quiz-opts{display:flex;flex-direction:column;gap:.5rem;}
+.qopt{background:var(--surface2);border:1px solid var(--border);
+  padding:.75rem 1rem;cursor:pointer;font-size:.88rem;color:#94a3b8;
+  display:flex;gap:.8rem;align-items:center;transition:all .2s;text-align:left;}
+.qopt:hover{border-color:rgba(0,229,255,.3);color:#e2e8f0;}
+.qopt.correct{background:rgba(34,197,94,.1);border-color:var(--accent4);color:var(--accent4);}
+.qopt.wrong{background:rgba(239,68,68,.08);border-color:#ef4444;color:#ef4444;}
+.qopt.dimmed{opacity:.4;pointer-events:none;}
+.qletter{font-family:'Inter',sans-serif;font-size:.65rem;
+  color:var(--muted);width:18px;flex-shrink:0;}
+.qfeedback{margin-top:.9rem;padding:.8rem 1rem;font-size:.85rem;
+  display:none;border-left:3px solid var(--accent4);}
+.qfeedback.show{display:block;}
+.qfeedback.ok{background:rgba(34,197,94,.08);color:var(--accent4);border-color:var(--accent4);}
+.qfeedback.no{background:rgba(239,68,68,.08);color:#ef4444;border-color:#ef4444;}
+
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.5rem;}
+.match-col h4{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--muted);
+  letter-spacing:.12em;margin-bottom:.6rem;}
+.drag-item{background:var(--surface2);border:1px solid var(--border);
+  padding:.6rem 1rem;font-size:.83rem;color:#cbd5e1;cursor:grab;
+  margin-bottom:.4rem;transition:all .15s;user-select:none;}
+.drag-item:hover{border-color:rgba(0,229,255,.3);}
+.drag-item.dragging{opacity:.5;}
+.drop-zone{background:rgba(0,229,255,.03);border:1px dashed rgba(0,229,255,.2);
+  padding:.6rem 1rem;margin-bottom:.4rem;min-height:40px;font-size:.83rem;
+  color:var(--muted);transition:all .15s;}
+.drop-zone.over{background:rgba(0,229,255,.08);border-color:var(--accent);}
+.drop-zone.filled{background:rgba(34,197,94,.07);border-color:var(--accent4);
+  color:var(--accent4);border-style:solid;}
+.drop-zone.wrong-fill{background:rgba(239,68,68,.07);border-color:#ef4444;color:#ef4444;border-style:solid;}
+.match-check{margin-top:.8rem;background:none;border:1px solid var(--accent);
+  color:var(--accent);font-family:'Inter',sans-serif;font-size:.68rem;
+  padding:.5rem 1.2rem;cursor:pointer;letter-spacing:.1em;transition:all .2s;}
+.match-check:hover{background:rgba(0,229,255,.1);}
+
+.checklist{display:flex;flex-direction:column;gap:.5rem;}
+.chk-item{display:flex;align-items:flex-start;gap:.8rem;padding:.65rem .9rem;
+  background:var(--surface2);border:1px solid var(--border);cursor:pointer;transition:all .2s;}
+.chk-item:hover{border-color:rgba(0,229,255,.25);}
+.chk-item.checked{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.25);}
+.chk-box{width:16px;height:16px;border:1.5px solid var(--muted);flex-shrink:0;
+  margin-top:.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.65rem;color:#000;}
+.chk-item.checked .chk-box{background:var(--accent4);border-color:var(--accent4);}
+.chk-text{font-size:.88rem;color:#94a3b8;transition:color .2s;}
+.chk-item.checked .chk-text{color:#e2e8f0;}
+.chk-progress{font-family:'Inter',sans-serif;font-size:.65rem;
+  color:var(--muted);margin-bottom:.7rem;}
+
+.nav{width:100%;max-width:960px;display:flex;align-items:center;
+  justify-content:space-between;margin-top:1.2rem;}
+.nbtn{background:none;border:1px solid var(--border);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:.72rem;padding:.55rem 1.2rem;
+  cursor:pointer;letter-spacing:.08em;transition:all .2s;}
+.nbtn:hover{border-color:var(--accent);color:var(--accent);}
+.nbtn:disabled{opacity:.2;cursor:not-allowed;}
+.nbtn:disabled:hover{border-color:var(--border);color:var(--text);}
+.pbar{flex:1;height:2px;background:var(--border);margin:0 1.2rem;}
+.pfill{height:100%;background:var(--accent);transition:width .3s;}
+.scnt{font-family:'Inter',sans-serif;font-size:.62rem;color:var(--muted);min-width:55px;text-align:right;}
+
+.tbadge{display:inline-flex;align-items:center;gap:.4rem;
+  font-family:'Inter',sans-serif;font-size:.62rem;
+  border:1px solid var(--border);padding:.25rem .65rem;margin:.25rem;color:var(--muted);}
+
+.success-flash{text-align:center;padding:1rem;font-family:'Inter',sans-serif;
+  font-size:.75rem;color:var(--accent4);display:none;}
+.success-flash.show{display:block;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="brand">AI WORKSHOP DAY 1
+      <small>What is AI and How Does It Learn?</small>
+    </div>
+  </div>
+  <div style="display:flex;gap:.4rem;">
+    <span class="tbadge">Google Teachable Machine</span>
+    <span class="tbadge">Hands-On</span>
+  </div>
+</div>
+
+<div class="stage">
+
+<div class="slide active" id="s1">
+  <div class="snum">1 / 32</div>
+  <div class="stag">Welcome</div>
+  <h1 class="sh1">What is AI and<br>How Does It<br><span class="hl">Learn?</span></h1>
+  <p class="sub">From Netflix to TikTok. Today you will understand how AI actually works and train your first machine learning model with no coding required.</p>
+</div>
+
+<div class="slide" id="s2">
+  <div class="snum">2 / 32</div>
+  <div class="stag">Objectives</div>
+  <h2 class="sh2">Today's Learning Goals</h2>
+  <ul class="blist">
+    <li>Understand what AI, machine learning, and deep learning actually are</li>
+    <li>Know the difference between rules-based programs and learning-based AI</li>
+    <li>Recognize real-world AI you use every single day</li>
+    <li>Understand how neural networks learn from data</li>
+    <li>Train your first machine learning model with Google Teachable Machine</li>
+    <li>Understand why training data matters more than the algorithm</li>
+    <li>Learn about overfitting and why more data is not always better</li>
+  </ul>
+</div>
+
+<div class="slide" id="s3">
+  <div class="snum">3 / 32</div>
+  <div class="stag">AI Basics</div>
+  <h2 class="sh2">AI History: Why Now?</h2>
+  <div class="two-col">
+    <div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;line-height:1.6;">AI has been around since the 1950s. But something changed in the last 10 years.</p>
+      <ul class="blist">
+        <li>2012: Deep learning breakthrough with image recognition</li>
+        <li>2016: AlphaGo defeats world chess champion</li>
+        <li>2018: BERT and GPT-2 show machines can understand language</li>
+        <li>2022: ChatGPT releases. 1 million users in 5 days.</li>
+        <li>Why the explosion? Three things converged: more data, faster computers, better algorithms</li>
+      </ul>
+    </div>
+    <div>
+      <div class="infobox">
+        <div class="ilabel">THE KEY INSIGHT</div>
+        <p>In the 1950s, we did not have enough data or computing power. Now we have both. Every byte of data on the internet is training material for AI.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <div class="snum">4 / 32</div>
+  <div class="stag">Core Concept</div>
+  <h2 class="sh2">What Is AI? Core Definitions</h2>
+  <div class="cgrid cgrid-2">
+    <div class="card"><div class="ctag">AI</div><p>Any system that can perform tasks that usually require human intelligence. Chess engines beating humans. Self-driving cars. Image recognition. Conversational bots.</p></div>
+    <div class="card green"><div class="ctag">Machine Learning</div><p>A subset of AI. Instead of programming exact rules, computers learn patterns from data. Feed it 10,000 cats. It learns what a cat is.</p></div>
+    <div class="card orange"><div class="ctag">Deep Learning</div><p>A subset of ML using neural networks with many layers. Powers image recognition, language translation, ChatGPT, and most modern AI.</p></div>
+    <div class="card purple"><div class="ctag">Training Data</div><p>The examples a model learns from. 1,000 cat photos teaches the model better than 10. Quality and quantity both matter.</p></div>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <div class="snum">5 / 32</div>
+  <div class="stag">Core Concept</div>
+  <h2 class="sh2">Rules vs Learning: The Key Difference</h2>
+  <div class="two-col">
+    <div>
+      <div class="infobox">
+        <div class="ilabel">OLD WAY: RULES-BASED</div>
+        <p>Programmer writes: "If age greater than 18, they are adult." "If score above 70, pass." Every rule must be coded by hand. Breaks when exceptions occur.</p>
+      </div>
+    </div>
+    <div>
+      <div class="infobox">
+        <div class="ilabel">NEW WAY: LEARNING-BASED</div>
+        <p>Feed thousands of examples. Model learns patterns itself. "I see age 18+ usually buy different products. I see 70+ scores usually pass." No rules needed.</p>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.82rem;color:var(--accent);margin-top:1.2rem;">This is why AI is so powerful. You cannot code every rule. But you can show examples.</p>
+</div>
+
+<div class="slide" id="s6">
+  <div class="snum">6 / 32</div>
+  <div class="stag">Quiz</div>
+  <h2 class="sh2">What Is AI? Multiple Choice</h2>
+  <div class="quiz-wrap">
+    <div>
+      <div class="quiz-q">Which relationship is correct?</div>
+      <div class="quiz-opts" id="q1">
+        <div class="qopt" onclick="checkQ('q1',0,1)"><span class="qletter">A</span> AI contains ML contains Deep Learning</div>
+        <div class="qopt" onclick="checkQ('q1',1,1)"><span class="qletter">B</span> Deep Learning contains ML contains AI</div>
+        <div class="qopt" onclick="checkQ('q1',2,1)"><span class="qletter">C</span> ML and AI and Deep Learning are the same thing</div>
+        <div class="qopt" onclick="checkQ('q1',3,1)"><span class="qletter">D</span> Deep Learning is older than AI</div>
+      </div>
+      <div class="qfeedback" id="q1fb">Correct! Deep Learning is a subset of ML, which is a subset of AI.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <div class="snum">7 / 32</div>
+  <div class="stag">Real World Examples</div>
+  <h2 class="sh2">AI You Use Every Day</h2>
+  <ul class="blist">
+    <li>Netflix: Learns from what you watch. Recommends movies you will probably like. Trained on millions of user watch histories.</li>
+    <li>TikTok: Algorithm learns what you engage with. Shows you more videos like that. Changes in real-time based on your behavior.</li>
+    <li>Google Search: Learns what you search for. Ranks results based on what others found useful. Spell-check uses ML too.</li>
+    <li>Face ID on iPhone: Trained on millions of face photos. Recognizes you even with beard, glasses, or different lighting.</li>
+    <li>Gmail Spam Filter: Learned from billions of emails. Knows the difference between real mail and phishing. Gets better every day.</li>
+    <li>Spotify Discover Weekly: Learns your music taste. Recommends songs you will probably save. Trained on billions of playlist combinations.</li>
+  </ul>
+</div>
+
+<div class="slide" id="s8">
+  <div class="snum">8 / 32</div>
+  <div class="stag">Discussion</div>
+  <h2 class="sh2">Why Does AI Work So Well?</h2>
+  <ul class="blist">
+    <li>Computers are obsessed with patterns. They find patterns humans miss. Netflix notices: "People who like sci-fi also like documentaries."</li>
+    <li>Scale: Humans can learn from 100 examples. AI learns from millions. More examples equals better patterns.</li>
+    <li>Speed: AI processes data instantly. Humans take hours to analyze what AI does in seconds.</li>
+    <li>No emotion: AI does not get tired, biased, or distracted. It applies the same logic to every example.</li>
+    <li>Improvement: Every new data point makes AI slightly smarter. It never forgets a pattern it learned.</li>
+  </ul>
+  <div class="infobox" style="margin-top:1rem;">
+    <div class="ilabel">THE CATCH</div>
+    <p>AI is only as good as its training data. Garbage data in equals garbage AI out. This is the biggest limitation of modern AI.</p>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <div class="snum">9 / 32</div>
+  <div class="stag">Training Data</div>
+  <h2 class="sh2">Training Data - Match the Pairs</h2>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:.8rem;">Let's connect these AI products with their training data sources. Drag each one to the right place:</p>
+  <div class="match-wrap" id="matchGame">
+    <div>
+      <h4>AI PRODUCT</h4>
+      <div id="dragPool">
+        <div class="drag-item" draggable="true" data-val="netflix" id="di-netflix">Netflix Recommendations</div>
+        <div class="drag-item" draggable="true" data-val="faceid" id="di-faceid">Face ID on iPhone</div>
+        <div class="drag-item" draggable="true" data-val="spam" id="di-spam">Gmail Spam Filter</div>
+        <div class="drag-item" draggable="true" data-val="gphoto" id="di-gphoto">Google Photos Search</div>
+      </div>
+    </div>
+    <div>
+      <h4>TRAINING DATA</h4>
+      <div class="drop-zone" data-ans="netflix" id="dz1">Millions of user watch histories and ratings</div>
+      <div class="drop-zone" data-ans="faceid" id="dz2">Billions of labeled face photos</div>
+      <div class="drop-zone" data-ans="spam" id="dz3">Millions of emails labeled spam or not spam</div>
+      <div class="drop-zone" data-ans="gphoto" id="dz4">Billions of photos labeled by content</div>
+    </div>
+  </div>
+  <button class="match-check" onclick="checkMatch()">CHECK ANSWERS</button>
+  <div class="success-flash" id="matchFeedback"></div>
+</div>
+
+<div class="slide" id="s10">
+  <div class="snum">10 / 32</div>
+  <div class="stag">Discussion</div>
+  <h2 class="sh2">What Makes Good Training Data?</h2>
+  <ul class="blist">
+    <li>Quantity: More examples equals better AI. 100 photos teaches basic patterns. 10,000 photos teaches nuance.</li>
+    <li>Quality: One incorrect label can throw off the whole model. Netflix needs correct watch history. Gmail needs correct spam labels.</li>
+    <li>Variety: If you train Face ID on only young faces, it fails on old faces. AI learns what it sees.</li>
+    <li>Diversity: If training data is 90 percent one category, AI is biased. Amazon's hiring AI was biased because training data was 90 percent male engineers.</li>
+    <li>Balance: Imbalanced data causes problems. If 99 percent of emails are not spam, the model might just say "never spam" and be 99 percent right but useless.</li>
+  </ul>
+</div>
+
+<div class="slide" id="s11">
+  <div class="snum">11 / 32</div>
+  <div class="stag">How It Works</div>
+  <h2 class="sh2">How Does AI Actually Learn?</h2>
+  <div class="two-col">
+    <div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;line-height:1.6;">AI learns through a process called "backpropagation." Think of it like a student studying:</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div>Make a guess based on what you know</div>
+        <div class="step"><div class="sn">2</div>Check if you are right or wrong</div>
+        <div class="step"><div class="sn">3</div>Adjust your brain based on mistakes</div>
+        <div class="step"><div class="sn">4</div>Repeat thousands of times</div>
+      </div>
+    </div>
+    <div>
+      <div class="infobox">
+        <div class="ilabel">NEURAL NETWORKS</div>
+        <p>AI models are inspired by human brains. They have layers of "neurons" connected like brain cells. Data flows through these layers. Each layer learns different patterns. First layer learns edges. Second layer learns shapes. Third layer learns objects.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s12">
+  <div class="snum">12 / 32</div>
+  <div class="stag">Tool Introduction</div>
+  <h2 class="sh2">Google Teachable Machine Setup</h2>
+  <div class="tcol">
+    <div>
+      <div class="infobox">
+        <div class="ilabel">WHAT IS IT?</div>
+        <p>teachablemachine.withgoogle.com. Free, browser-based. No installation. Real machine learning training. No coding required. Google handles training on their servers.</p>
+      </div>
+      <div class="steps" style="margin-top:1.2rem;">
+        <div class="step"><div class="sn">1</div>Open teachablemachine.withgoogle.com in any browser</div>
+        <div class="step"><div class="sn">2</div>Click "Get Started"</div>
+        <div class="step"><div class="sn">3</div>Choose "Image Project"</div>
+        <div class="step"><div class="sn">4</div>Select "Webcam" as input</div>
+        <div class="step"><div class="sn">5</div>You are ready to train</div>
+      </div>
+    </div>
+    <div>
+      <div class="abox">
+        <div class="alabel">PRO TIPS</div>
+        <p>Check your webcam works first. Allow browser permission to use your camera. Good lighting helps accuracy. Vary angles and distance when collecting training images.</p>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <div class="ctag">WHY THIS TOOL?</div>
+        <p>Google's servers handle training. Your computer does not need special hardware. Results are instant. Perfect for beginners. This is real ML that powers Google Photos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s13">
+  <div class="snum">13 / 32</div>
+  <div class="stag">Activity 1</div>
+  <h2 class="sh2">Activity: Training Your Model Part 1</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">We are training your first AI model to recognize hand gestures using your webcam. This is exactly what Google engineers do.</p>
+  <div class="abox">
+    <div class="alabel">STEP 1: CREATE CLASSES</div>
+    <p>Let's rename the classes from "Class 1, 2, 3" to something meaningful: "Peace Sign", "Thumbs Up", and "Rock Hand"</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">STEP 2: COLLECT IMAGES FOR PEACE SIGN</div>
+    <p>Hold your hand making a peace sign in front of the webcam. Click "Hold to Record" for about 30 seconds. During this time, vary your hand: rotate it, move it closer and farther, tilt at different angles. Target: about 50 images for this gesture.</p>
+  </div>
+</div>
+
+<div class="slide" id="s14">
+  <div class="snum">14 / 32</div>
+  <div class="stag">Activity 2</div>
+  <h2 class="sh2">Activity: Training Your Model Part 2</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Continue collecting training images for the remaining gestures.</p>
+  <div class="abox">
+    <div class="alabel">COLLECT IMAGES FOR THUMBS UP</div>
+    <p>Make a thumbs up gesture. Record for 30 seconds. Rotate your hand, change angles, move closer and farther. Aim for 50 images.</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">COLLECT IMAGES FOR ROCK HAND</div>
+    <p>Make a rock hand gesture. Record for 30 seconds. Same process: rotate, angle, distance. Aim for 50 images.</p>
+  </div>
+  <p style="font-size:0.85rem;color:var(--accent);margin-top:1rem;">Why so many images? AI learns patterns. 50 different angles teaches it that peace sign is peace sign from any direction.</p>
+</div>
+
+<div class="slide" id="s15">
+  <div class="snum">15 / 32</div>
+  <div class="stag">Activity 3</div>
+  <h2 class="sh2">Activity: Train and Test</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Now the training happens. This takes 30 to 60 seconds.</p>
+  <div class="abox">
+    <div class="alabel">STEP 3: TRAIN THE MODEL</div>
+    <p>Click "Train Model" at the bottom of the screen. Watch your accuracy climb in real time. You will see: "Training... 50%... 75%... 98%." The AI is learning patterns. Aim for 90 percent or higher accuracy on each gesture.</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">STEP 4: TEST IN REAL TIME</div>
+    <p>Now move your hand in front of the webcam. Watch the AI make predictions in the "Preview" section. Show it a peace sign. Does it predict "Peace Sign"? Try a thumbs up. Try a rock hand. This is your AI working.</p>
+  </div>
+</div>
+
+<div class="slide" id="s16">
+  <div class="snum">16 / 32</div>
+  <div class="stag">Activity 4</div>
+  <h2 class="sh2">Activity: Push It to Its Limits</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Every AI has weaknesses. Let's find yours and understand why.</p>
+  <div class="abox">
+    <div class="alabel">CHALLENGE 1: WEIRD ANGLES</div>
+    <p>Show your gesture upside down. Show it sideways. Show it from the back. Does it still recognize it? When it fails, ask yourself: Why? Did you train it on that angle?</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">CHALLENGE 2: SPEED</div>
+    <p>Make the gesture very slowly. Make it very fast. Show it partially formed. Does accuracy drop? This teaches you that training data matters.</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">CHALLENGE 3: OTHER PEOPLE</div>
+    <p>Have a friend make the same gestures. Does it recognize them? If not: your AI learned your hands, not the gesture itself. This is called "overfitting."</p>
+  </div>
+</div>
+
+<div class="slide" id="s17">
+  <div class="snum">17 / 32</div>
+  <div class="stag">Discussion</div>
+  <h2 class="sh2">Overfitting: AI's Biggest Problem</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Overfitting is when AI learns the training data so well it fails on new data.</p>
+  <div class="two-col">
+    <div>
+      <div class="infobox">
+        <div class="ilabel">OVERFITTING EXAMPLE</div>
+        <p>You train AI on cats from one photo book. It learns every detail of that book's cats. Then you show it a cat photo from a different book. It fails because the photo style is different.</p>
+      </div>
+    </div>
+    <div>
+      <div class="infobox">
+        <div class="ilabel">THE FIX</div>
+        <p>Use diverse training data. Different lighting, angles, backgrounds, people. This teaches AI the general pattern, not the specific examples.</p>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.82rem;color:var(--accent);margin-top:1rem;">This is why Netflix uses billions of data points. More variety equals better predictions on new users.</p>
+</div>
+
+<div class="slide" id="s18">
+  <div class="snum">18 / 32</div>
+  <div class="stag">Activity 5</div>
+  <h2 class="sh2">Activity: Improve Your Model</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Based on what you learned, make your model better. Target the weaknesses you found.</p>
+  <div class="abox">
+    <div class="alabel">FIND YOUR WEAKNESS</div>
+    <p>What did your model fail on? Sideways angles? Fast gestures? Other people? Specific lighting?</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">COLLECT TARGETED DATA</div>
+    <p>Collect 20 more training images specifically targeting that weakness. If it failed on sideways angles, record 20 images of sideways peace signs. If it failed on your friend, record 20 images of your friend making gestures.</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">RETRAIN AND COMPARE</div>
+    <p>Retrain the model. Compare accuracy to your first attempt. Did adding targeted data improve it? Test your original weak case again. Did it fix the problem?</p>
+  </div>
+</div>
+
+<div class="slide" id="s19">
+  <div class="snum">19 / 32</div>
+  <div class="stag">Activity 6</div>
+  <h2 class="sh2">Activity: Reflection and Analysis</h2>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Step back and think about what you learned from training your model.</p>
+  <div class="abox">
+    <div class="alabel">SHARE YOUR REFLECTION</div>
+    <p>Share answering these questions: What surprised you most about training an AI? What was harder than you expected? What would you do differently if training a new model? How does this change how you think about AI apps you use daily?</p>
+  </div>
+  <div class="abox">
+    <div class="alabel">COMPARE WITH A PARTNER</div>
+    <p>Did they have different challenges? Did they make different design choices? Why did different people get different results with the same tool?</p>
+  </div>
+</div>
+
+<div class="slide" id="s20">
+  <div class="snum">20 / 32</div>
+  <div class="stag">Core Concept</div>
+  <h2 class="sh2">Types of Machine Learning</h2>
+  <div class="cgrid cgrid-2">
+    <div class="card">
+      <div class="ctag">SUPERVISED LEARNING</div>
+      <p>You label the data. Show AI thousands of cat photos labeled "cat" and dog photos labeled "dog". Then it can classify new unlabeled photos. What we did today.</p>
+    </div>
+    <div class="card green">
+      <div class="ctag">UNSUPERVISED LEARNING</div>
+      <p>AI finds patterns without labels. Show it thousands of unlabeled photos. It groups similar ones together on its own. Spotify does this to find clusters of similar listeners.</p>
+    </div>
+    <div class="card orange">
+      <div class="ctag">REINFORCEMENT LEARNING</div>
+      <p>AI learns through trial and error with rewards and punishments. Like training a dog: good behavior gets treat, bad behavior gets nothing. AlphaGo learned chess this way.</p>
+    </div>
+    <div class="card purple">
+      <div class="ctag">TRANSFER LEARNING</div>
+      <p>Take a model trained on one task and adapt it for another. Model trained on millions of cat photos can learn to identify dog breed with just 100 dog photos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s21">
+  <div class="snum">21 / 32</div>
+  <div class="stag">Discussion</div>
+  <h2 class="sh2">Ethics: The Responsibility of AI</h2>
+  <ul class="blist">
+    <li>Bias in Training Data: Amazon trained AI to hire engineers. Training data was mostly male engineers. AI became sexist. Same bias happens with loan approvals and criminal justice.</li>
+    <li>Privacy: Your data trains models you never agreed to. Every photo you upload, every video you watch, trains someone's AI.</li>
+    <li>Job Displacement: AI replaces human jobs. Good at image recognition means photographers might become obsolete. Good at writing means writers might struggle.</li>
+    <li>Misinformation: AI can create fake videos and audio that sound real. Deepfakes can destroy reputations.</li>
+    <li>Accountability: When AI makes wrong decisions, who is responsible? The programmer? The company? The data labeler who mislabeled training data?</li>
+  </ul>
+</div>
+
+<div class="slide" id="s22">
+  <div class="snum">22 / 32</div>
+  <div class="stag">Discussion</div>
+  <h2 class="sh2">The Future of AI</h2>
+  <ul class="blist">
+    <li>Accessibility: AI tools becoming free and easy. Anyone can train models. This is power and danger.</li>
+    <li>Automation: Manufacturing, transportation, healthcare becoming automated. Self-driving cars could put truck drivers out of work.</li>
+    <li>Creativity: AI generating art, music, writing. Is this creative or just copying? Is AI art real art?</li>
+    <li>Intelligence: Will AI ever become truly intelligent? Can it think or only mimic thinking? Experts disagree.</li>
+    <li>Control: As AI becomes more powerful, keeping it under human control becomes harder. This is an open problem.</li>
+  </ul>
+</div>
+
+<div class="slide" id="s23">
+  <div class="snum">23 / 32</div>
+  <div class="stag">Key Concepts</div>
+  <h2 class="sh2">What You Learned Today</h2>
+  <ul class="blist">
+    <li>AI learns from data, not from rules you program</li>
+    <li>More data and better quality data equals better AI</li>
+    <li>Training data is more important than the algorithm</li>
+    <li>AI fails on edge cases and unusual situations</li>
+    <li>Overfitting happens when AI memorizes instead of learns patterns</li>
+    <li>Diversity in training data prevents bias</li>
+    <li>You can train real AI in your browser without coding</li>
+    <li>Every AI has limitations. Understanding them is key to using it well.</li>
+  </ul>
+</div>
+
+<div class="slide" id="s24">
+  <div class="snum">24 / 32</div>
+  <div class="stag">Full Agenda</div>
+  <h2 class="sh2">Today's Complete Schedule</h2>
+  <div class="agenda">
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>AI History</strong><span>Why AI exploded in the last 10 years</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Definitions</strong><span>AI vs ML vs Deep Learning</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Rules vs Learning</strong><span>Why data-driven beats rule-based</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Real World Examples</strong><span>Netflix, TikTok, Gmail, Face ID, Spotify</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Why AI Works</strong><span>Pattern recognition at scale</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Training Data Discussion</strong><span>Quantity, quality, diversity, balance</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>How Learning Works</strong><span>Neural networks and backpropagation</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Google Teachable Machine</strong><span>Tool overview and setup</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Training Activity</strong><span>Collect images, train model, test</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Finding Weaknesses</strong><span>Test edge cases and failure modes</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Improvement Activity</strong><span>Target weaknesses with better data</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Types of ML</strong><span>Supervised, unsupervised, reinforcement, transfer</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Ethics Discussion</strong><span>Bias, privacy, jobs, misinformation, accountability</span></div></div>
+    <div class="ag-row"><div class="ag-diamond"></div><div class="ag-text"><strong>Future of AI</strong><span>What's coming and what it means</span></div></div>
+  </div>
+</div>
+
+<div class="slide" id="s25">
+  <div class="snum">25 / 32</div>
+  <div class="stag">Common Mistakes</div>
+  <h2 class="sh2">Avoid These Pitfalls</h2>
+  <ul class="blist">
+    <li>Training too quickly: Do not rush collecting training images. More variety teaches better patterns.</li>
+    <li>Not testing edge cases: Test your model on unusual inputs before declaring it works.</li>
+    <li>Ignoring imbalance: If 99 percent of your data is one class, model gets lazy.</li>
+    <li>Using same training and test data: You must test on NEW data or accuracy number is meaningless.</li>
+    <li>Trusting one metric: Accuracy alone is not enough. Check precision, recall, and real-world performance.</li>
+    <li>Overthinking it: Start simple. Add complexity only when needed.</li>
+  </ul>
+</div>
+
+<div class="slide" id="s26">
+  <div class="snum">26 / 32</div>
+  <div class="stag">Real World Problem</div>
+  <h2 class="sh2">Case Study: Why Did This AI Fail?</h2>
+  <div class="infobox">
+    <div class="ilabel">THE PROBLEM</div>
+    <p>A company trained AI to identify skin cancer from photos. Accuracy on training data: 97 percent. Accuracy in real hospitals: 64 percent. What went wrong?</p>
+  </div>
+  <div class="abox" style="margin-top:1rem;">
+    <div class="alabel">THE ANSWER</div>
+    <p>Training data came from one hospital with specific cameras, lighting, and skin types. Real hospitals have different equipment, different patient backgrounds, different skin tones. The AI overfitted to the training environment. It learned irrelevant patterns instead of the cancer itself.</p>
+  </div>
+  <p style="font-size:0.82rem;color:var(--accent);margin-top:1rem;">Lesson: Understand where your training data comes from. Real-world performance depends on it.</p>
+</div>
+
+<div class="slide" id="s27">
+  <div class="snum">27 / 32</div>
+  <div class="stag">Exploration</div>
+  <h2 class="sh2">Deep Dive: How Much Data Do You Need?</h2>
+  <ul class="blist">
+    <li>Small task (simple objects): 100-1,000 images can work</li>
+    <li>Medium task (varied objects): 1,000-10,000 images needed</li>
+    <li>Complex task (ChatGPT level): Billions of examples from internet</li>
+    <li>Transfer learning changes this: Use a model pre-trained on millions of examples. Fine-tune it on your specific task with just hundreds of examples. This is why Google offers Teachable Machine for free—most work already done.</li>
+    <li>The rule: More is always better, but more diverse is better than more quantity. 10,000 photos of cats all in sunlight teaches less than 1,000 photos of cats in various lighting.</li>
+  </ul>
+</div>
+
+<div class="slide" id="s28">
+  <div class="snum">28 / 32</div>
+  <div class="stag">Homework Part 1</div>
+  <h2 class="sh2">Practice Assignment 1: Extend Your Model</h2>
+  <div class="asbox">
+    <div class="aslabel">Due Tomorrow</div>
+    <p style="margin-bottom:0.8rem;"><strong>Create a NEW Teachable Machine project with a different topic.</strong></p>
+    <p style="margin-bottom:0.8rem;">Ideas: Animal recognition (dog, cat, bird), food recognition (pizza, hamburger, salad), hand signs, emotional expressions, or anything you choose.</p>
+    <p style="margin-bottom:0.8rem;">Collect at least 100 images per class. Train the model. Test it. Document what worked and what did not.</p>
+  </div>
+</div>
+
+<div class="slide" id="s29">
+  <div class="snum">29 / 32</div>
+  <div class="stag">Homework Part 2</div>
+  <h2 class="sh2">Practice Assignment 2: Analysis Report</h2>
+  <div class="asbox">
+    <div class="aslabel">Due Next Meeting</div>
+    <p style="margin-bottom:0.8rem;"><strong>Think about your extended model to share next class:</strong></p>
+    <ul style="margin-left:1.5rem;">
+      <li>What topic did you choose? Why?</li>
+      <li>How many training images did you collect? Why that number?</li>
+      <li>Final accuracy for each class</li>
+      <li>Three test cases: Did they pass or fail?</li>
+      <li>What was your biggest challenge?</li>
+      <li>If you retrained with better data, what improved?</li>
+      <li>One paragraph reflection: What did this teach you about AI?</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slide" id="s30">
+  <div class="snum">30 / 32</div>
+  <div class="stag">Homework Part 3</div>
+  <h2 class="sh2">Challenge: Find AI Bias in the Wild</h2>
+  <div class="asbox">
+    <div class="aslabel">Extra Credit</div>
+    <p style="margin-bottom:0.8rem;">Find one real-world example of AI bias. This could be: a news article about AI discrimination, a personal experience where AI treated you unfairly, a company that had to apologize for biased AI.</p>
+    <p style="margin-bottom:0.8rem;">Write one paragraph: What was the bias? How did biased training data cause it? What should the company have done differently?</p>
+  </div>
+</div>
+
+<div class="slide" id="s31">
+  <div class="snum">31 / 32</div>
+  <div class="stag">Preview</div>
+  <h2 class="sh2">Tomorrow: Building a Classifier in Code</h2>
+  <div class="infobox">
+    <div class="ilabel">DAY 2 PREVIEW</div>
+    <p>Today you used a visual tool (Teachable Machine). Tomorrow you write actual code. We use Python and Google Colab to build an image classifier using TensorFlow and MobileNetV2. You will understand how the tool you used today actually works under the hood.</p>
+  </div>
+  <div style="margin-top:1.5rem;padding:1rem;background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);border-radius:4px;">
+    <p style="font-family:'Poppins',sans-serif;font-size:.8rem;color:var(--accent);"><strong>Day 2 → Python, Google Colab, TensorFlow, MobileNetV2, Transfer Learning</strong></p>
+  </div>
+</div>
+
+<div class="slide" id="s32">
+  <div class="snum">32 / 32</div>
+  <div class="stag">Reflection</div>
+  <h2 class="sh2">You Are Now an AI Engineer</h2>
+  <p style="font-size:1rem;color:#e2e8f0;margin-bottom:1.2rem;">Today you:</p>
+  <ul class="blist">
+    <li>Understood the difference between AI, ML, and deep learning</li>
+    <li>Trained a real neural network on real data</li>
+    <li>Tested your model and found its weaknesses</li>
+    <li>Understood overfitting and how to fix it</li>
+    <li>Made decisions about training data quality</li>
+    <li>Thought about ethics and bias</li>
+  </ul>
+  <p style="font-size:0.88rem;color:var(--muted);margin-top:1.5rem;">This is the real work of machine learning engineers at Google, Tesla, Netflix, and every major tech company. You just did it. Tomorrow you code it.</p>
+</div>
+
+</div>
+
+<div class="nav">
+  <button class="nbtn" id="prev-btn" onclick="changeSlide(-1)" disabled>PREV</button>
+  <div class="pbar"><div class="pfill" id="progress"></div></div>
+  <div class="scnt" id="counter">1 / 32</div>
+  <button class="nbtn" id="next-btn" onclick="changeSlide(1)">NEXT</button>
+</div>
+
+<script>
+let currentSlide = 1;
+const totalSlides = 32;
+
+function changeSlide(dir) {
+  const prev = document.getElementById('s' + currentSlide);
+  if(prev) prev.classList.remove('active');
+  currentSlide = Math.min(Math.max(currentSlide + dir, 1), totalSlides);
+  const next = document.getElementById('s' + currentSlide);
+  if(next) next.classList.add('active');
+  updateNav();
+}
+
+function updateNav() {
+  document.getElementById('prev-btn').disabled = currentSlide === 1;
+  document.getElementById('next-btn').disabled = currentSlide === totalSlides;
+  document.getElementById('counter').textContent = currentSlide + ' / ' + totalSlides;
+  document.getElementById('progress').style.width = ((currentSlide/totalSlides)*100)+'%';
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+});
+
+updateNav();
+
+function checkQ(qid, chosen, correct) {
+  const opts = document.querySelectorAll('#'+qid+' .qopt');
+  opts.forEach((o,i) => {
+    o.classList.remove('correct','wrong','dimmed');
+    if(i===correct) o.classList.add('correct');
+    else if(i===chosen && chosen!==correct) o.classList.add('wrong');
+    else if(i!==correct) o.classList.add('dimmed');
+    o.onclick=null;
+  });
+  const fb = document.getElementById(qid+'fb');
+  fb.classList.add('show');
+  fb.classList.toggle('ok', chosen===correct);
+  fb.classList.toggle('no', chosen!==correct);
+  if(chosen!==correct) fb.textContent = 'Not quite. Check the correct answer highlighted in green.';
+}
+
+let draggedVal = null;
+document.querySelectorAll('.drag-item').forEach(item => {
+  item.addEventListener('dragstart', () => { draggedVal = item.dataset.val; item.classList.add('dragging'); });
+  item.addEventListener('dragend', () => item.classList.remove('dragging'));
+});
+document.querySelectorAll('.drop-zone').forEach(zone => {
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('over');
+    zone.dataset.filled = draggedVal;
+    const labels = {netflix:'Netflix Recommendations',faceid:'Face ID',spam:'Gmail Spam Filter',gphoto:'Google Photos'};
+    const prev = zone.querySelector('.placed-item');
+    if(prev) zone.removeChild(prev);
+    const span = document.createElement('span');
+    span.className='placed-item';
+    span.textContent = labels[draggedVal] || draggedVal;
+    zone.appendChild(span);
+    zone.classList.add('filled');
+    zone.classList.remove('wrong-fill');
+  });
+});
+function checkMatch() {
+  const zones = document.querySelectorAll('.drop-zone');
+  let correct = 0;
+  zones.forEach(z => {
+    if(z.dataset.filled === z.dataset.ans) { z.classList.add('filled'); z.classList.remove('wrong-fill'); correct++; }
+    else if(z.dataset.filled) { z.classList.add('wrong-fill'); z.classList.remove('filled'); }
+  });
+  const fb = document.getElementById('matchFeedback');
+  fb.classList.add('show');
+  fb.textContent = correct===4 ? 'Perfect! All four matches are correct.' : correct+' out of 4 correct. Keep trying.';
+}
+</script>
+
+</body>
+</html>
